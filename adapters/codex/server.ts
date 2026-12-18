@@ -1,7 +1,7 @@
 import {createInterface} from 'node:readline'
 import {commands,invoke} from '../../src/workspace.ts'
 const tools=Object.entries(commands).map(([action,description])=>({name:'knowflow_'+action,description,
-  inputSchema:{type:'object',properties:Object.fromEntries(['topic','done','next','revision','query'].map(k=>[k,{type:'string'}])),additionalProperties:false}}))
+  inputSchema:{type:'object',properties:Object.fromEntries(['topic','done','next','revision','query','vault','url','confirm','list'].map(k=>[k,{type:'string'}])),additionalProperties:false}}))
 for await(const line of createInterface({input:process.stdin})) {
   let id=null
   try {

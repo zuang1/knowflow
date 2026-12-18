@@ -1,3 +1,7 @@
+[MIT License](LICENSE) · Node.js 24 · 开发预览版
+
+运行 `npm ci`、`npm run init -- learn`、`npm run wizard` 可在本机绑定已有库和飞书 Base 数据表。可跳过任一服务。先配置官方 CLI；可用 KNOWFLOW_OBSIDIAN 和 KNOWFLOW_LARK 指定路径。`npm run stage` 生成两个本地开发包，不自动安装。插件加载后说「初始化 KnowFlow，先检测环境并预览绑定」。在对话中输入的库名和表链接可能发送给模型；建议使用专用学习库、表和本地向导。当前不自动建表或安装宿主插件。
+
 # KnowFlow · 个人知识学习工作台
 
 在 Codex 里学习，在 DeepSeek Harness 里说「继续昨天的学习」。两端读取同一份学习检查点，不需要复制聊天记录。

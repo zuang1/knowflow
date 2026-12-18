@@ -12,7 +12,7 @@ test('DSH 注册到模拟宿主，Codex stdio 进程恢复',async t=>{
   setup('demo');setup('demo');assert.throws(()=>setup('other'))
   const registry=new Map()
   apply({tools:{register:tool=>registry.set(tool.name,tool)}})
-  assert.equal(registry.size,5)
+  assert.equal(registry.size,7)
   await registry.get('knowflow_save').execute({input:JSON.stringify({topic:'注意力',revision:'0',done:'单头',next:'多头'})})
   const input=JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'knowflow_resume',arguments:{topic:'注意力'}}})+'\n'
   const result=JSON.parse(execFileSync(process.execPath,['adapters/codex/server.ts'],{input,encoding:'utf8'}))

@@ -1,0 +1,1 @@
+{"mcpServers":{"knowflow":{"command":"node","args":["${PLUGIN_ROOT}/server.ts"]}}}

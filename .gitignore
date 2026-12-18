@@ -8,3 +8,5 @@ __pycache__/
 vault/
 credentials*
 *.log
+
+node_modules/

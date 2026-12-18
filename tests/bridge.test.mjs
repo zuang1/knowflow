@@ -12,7 +12,8 @@ test('DSH 注册到模拟宿主，Codex stdio 进程恢复',async t=>{
   setup('demo');setup('demo');assert.throws(()=>setup('other'))
   const registry=new Map()
   apply({tools:{register:tool=>registry.set(tool.name,tool)}})
-  assert.equal(registry.size,7)
+  assert.equal(registry.size,8)
+  assert.ok(registry.has('knowflow_project'))
   await registry.get('knowflow_save').execute({input:JSON.stringify({topic:'注意力',revision:'0',done:'单头',next:'多头'})})
   const input=JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'knowflow_resume',arguments:{topic:'注意力'}}})+'\n'
   const result=JSON.parse(execFileSync(process.execPath,['adapters/codex/server.ts'],{input,encoding:'utf8'}))
@@ -26,4 +27,14 @@ test('飞书读后验证：过期值只重读不重复写',async()=>{
   }).bind('demo').table('tblA')
   assert.ok(await table.verify('recA',{状态:'完成'},[0,0]))
   assert.equal(await table.verify('recA',{状态:'未完成'},[0]),false)
+})
+
+test('project map and scoped source reading',async()=>{
+  const {project}=await import('../src/project.ts')
+  const overview=project({})
+  assert.ok(overview.total>0)
+  assert.equal(overview.course.length,9)
+  assert.match(project({file:'package.json'}).lines[0],/^1:/)
+  assert.throws(()=>project({file:'../package.json'}))
+  assert.throws(()=>project({offset:'-1'}))
 })

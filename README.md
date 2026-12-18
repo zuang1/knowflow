@@ -1,3 +1,9 @@
+## v0.2 Alpha · 项目式学习
+
+在 KnowFlow 根目录执行 `npm run study -- <本地仓库根目录>` 查看课程、候选入口、README、版本和文件索引。追加 `src/session.ts 0` 等参数精读指定文件。只分析已提交 HEAD，不执行目标项目代码。索引每页 50 项、源码每页 60 行（每行前 300 字符）。请只使用你允许模型读取的仓库，文件名过滤不保证排除全部秘密。
+
+`npm run stage` 后更新插件并重启宿主，将 KNOWFLOW_PROJECT 指向目标仓库根目录（默认进程工作目录）。说「用 KnowFlow 带我学习这个项目，先讲用途、架构和文件职责」。解释由宿主结合 knowflow_project 返回的证据生成，学习进度按本地路径和提交隔离。只提供链接时需先确认并克隆。
+
 [MIT License](LICENSE) · Node.js 24 · 开发预览版
 
 运行 `npm ci`、`npm run init -- learn`、`npm run wizard` 可在本机绑定已有库和飞书 Base 数据表。可跳过任一服务。先配置官方 CLI；可用 KNOWFLOW_OBSIDIAN 和 KNOWFLOW_LARK 指定路径。`npm run stage` 生成两个本地开发包，不自动安装。插件加载后说「初始化 KnowFlow，先检测环境并预览绑定」。在对话中输入的库名和表链接可能发送给模型；建议使用专用学习库、表和本地向导。当前不自动建表或安装宿主插件。

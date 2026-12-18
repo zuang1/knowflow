@@ -7,6 +7,6 @@ export function apply(ctx){
       parameters:{type:'object',properties:{input:{type:'string',description:'JSON object with string values, or {}'}},required:['input']},
       output:{schema:{type:'object',properties:{result:{type:'string'}},required:['result']},
         render:(_,v)=>[{type:'text',text:v.result}]},
-      async execute({input}){return {result:JSON.stringify(invoke('dsh',action,JSON.parse(input)))}}})
+      async execute({input}){return {result:JSON.stringify(await invoke('dsh',action,JSON.parse(input)))}}})
   }
 }

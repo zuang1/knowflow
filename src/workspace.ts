@@ -2,6 +2,7 @@ import {renameSync,mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:f
 import {join} from 'node:path'
 import {homedir} from 'node:os'
 import {feishu,obsidian} from './connectors.ts'
+import {lesson,selectProject} from './lesson.ts'
 import {project} from './project.ts'
 import {session} from './session.ts'
 
@@ -23,6 +24,7 @@ export function setup(space:string, vault?:string, base?:string, table?:string){
   writeFileSync(path,config,{flag:'wx',mode:0o600})
 }
 export const commands={
+  lesson:'项目课程：action=progress/checkpoint/quiz/note/sync，chapter=1..9，revision,done,next,confirm=yes',
   project:'项目学习：空参数取当前仓库 HEAD 全景、索引、课程与历史；file 精读，offset 字符串分页',
   setup:'初始化学习空间或绑定 vault 和飞书 url。先预览，用户同意后传 confirm=yes',
   doctor:'检测 CLI 授权，list=yes 列出知识库',
@@ -33,7 +35,7 @@ export const commands={
   inbox:'读取授权飞书表格前30条记录',
 }
 export function invoke(host:'dsh'|'codex',action:string,input:Record<string,string>){
-  if(action==='project') return project(input)
+  if(action==='project') return project(input,selectProject(input,configPath()))
   if(action==='doctor') {
     const report:Record<string,unknown>={}
     try {const names=obsidian().vaults();report.obsidian=input.list==='yes'?names:names.length} catch {report.obsidian='检查 CLI 与 PATH'}
@@ -67,6 +69,7 @@ export function invoke(host:'dsh'|'codex',action:string,input:Record<string,stri
   }
   const {space,vault,base,table}=JSON.parse(readFileSync(configPath(),'utf8'))
   const {topic,revision,done,next,query}=input
+  if(action==='lesson') return lesson(host,input,{space,vault,base,table},configPath())
   switch(action){
     case 'status':return {space,obsidian:!!vault,feishu:!!table}
     case 'resume':return session(host,['resume',space,topic])
